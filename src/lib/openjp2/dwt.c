@@ -42,6 +42,7 @@
 
 #define OPJ_SKIP_POISON
 #include "opj_includes.h"
+#include "rdls.h"
 
 #ifdef __SSE__
 #include <xmmintrin.h>
@@ -2125,6 +2126,9 @@ static INLINE OPJ_BOOL opj_dwt_encode_procedure(opj_thread_pool_t* tp,
 OPJ_BOOL opj_dwt_encode(opj_tcd_t *p_tcd,
                         opj_tcd_tilecomp_t * tilec)
 {
+    if (opj_rdls_enabled()) {
+        return opj_rdls_encode(p_tcd, tilec);
+    }
     return opj_dwt_encode_procedure(p_tcd->thread_pool, tilec,
                                     opj_dwt_encode_and_deinterleave_v,
                                     opj_dwt_encode_and_deinterleave_h_one_row);
@@ -2136,6 +2140,9 @@ OPJ_BOOL opj_dwt_encode(opj_tcd_t *p_tcd,
 OPJ_BOOL opj_dwt_decode(opj_tcd_t *p_tcd, opj_tcd_tilecomp_t* tilec,
                         OPJ_UINT32 numres)
 {
+    if (opj_rdls_enabled()) {
+        return opj_rdls_decode(p_tcd, tilec, numres);
+    }
     if (p_tcd->whole_tile_decoding) {
         return opj_dwt_decode_tile(p_tcd->thread_pool, tilec, numres);
     } else {

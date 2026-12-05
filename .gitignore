@@ -16,3 +16,6 @@ scripts/opjstyle*
 
 # Ignore directories made by `make`.
 /bin/
+build/
+starosolski-iris-jp3d-rdls-patch/
+doc/rdls.md

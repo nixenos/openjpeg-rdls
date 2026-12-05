@@ -124,6 +124,7 @@ endif()
 add_subdirectory(conformance)
 add_subdirectory(nonregression)
 add_subdirectory(unit)
+add_subdirectory(rdls)
 
 if(BUILD_JPIP)
   if(JPIP_SERVER)
