@@ -1,0 +1,18 @@
+[package]
+name = "rdls-denoise"
+version = "0.1.0"
+edition = "2021"
+description = "Reference external denoiser for the OpenJPEG RDLS module"
+license = "BSD-2-Clause"
+publish = false
+
+[lib]
+name = "rdls_denoise"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rdls-denoise"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
